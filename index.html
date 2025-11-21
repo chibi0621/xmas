@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <title>聖誕交換禮物抽籤器（多人版）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="/style.css" rel="stylesheet"/>
+    <script src="/method.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>聖誕交換禮物抽籤器 🎄</h1>
+        <div class="subtitle">多人使用版（結果儲存在雲端，大家各自上來查）</div>
+
+        <div class="tabs">
+            <div class="tab active" data-target="host-section">主辦人</div>
+            <div class="tab" data-target="participant-section">參加者</div>
+        </div>
+
+        <!-- 主辦人區 -->
+        <div id="host-section" class="section active">
+            <label for="event-title">活動名稱（選填）</label>
+            <input id="event-title" placeholder="例如：2025 公司尾牙交換禮物" />
+
+            <label for="host-names">參加者名單</label>
+            <textarea id="host-names" placeholder="一行一個名字，例如：&#10;小明&#10;小華&#10;阿珍&#10;阿國"></textarea>
+            <div class="hint">※ 至少 3 個人，名字請不要重複。</div>
+
+            <button id="create-event-btn" class="btn btn-primary">建立活動並生成抽籤</button>
+            <div id="host-error" class="error"></div>
+            <div id="host-success" class="success"></div>
+
+            <div id="event-code-box" style="display:none; margin-top:10px;">
+                <div>請把這個「活動代碼」分享給大家：</div>
+                <div id="event-code" class="code-box"></div>
+                <div class="hint">大家在「參加者」頁面輸入活動代碼＋自己的名字就能看到結果。</div>
+            </div>
+        </div>
+
+        <!-- 參加者區 -->
+        <div id="participant-section" class="section">
+            <label for="participant-code">活動代碼</label>
+            <input id="participant-code" placeholder="主辦人給你的六碼代碼，例如：AB12CD" />
+
+            <label for="participant-name">你的名字（需跟主辦人輸入的一樣）</label>
+            <input id="participant-name" placeholder="例如：小明" />
+
+            <button id="check-result-btn" class="btn btn-primary">查看我抽到誰</button>
+            <div id="participant-error" class="error"></div>
+            <div id="participant-success" class="success"></div>
+            <div id="participant-output" class="output" style="display:none;"></div>
+        </div>
+    </div>
+</body>
+</html>
